@@ -5,13 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Visit Baguio | Cordillera Eco-Inclusive Tourism Guide</title>
 
+    <!-- Editorial Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <!-- Chart.js for Read-Only Survey Visualizations -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 
     <style>
+        /* =====================================================================
+           1. DESIGN TOKENS & BASE RESET
+           ===================================================================== */
         :root {
             --pine: #1B3B2B;
             --pine-dark: #12281D;
@@ -79,6 +84,9 @@
             color: inherit;
         }
 
+        /* =====================================================================
+           2. LAYOUT, TYPOGRAPHY & REVEAL ANIMATION
+           ===================================================================== */
         .container {
             width: 100%;
             max-width: 1180px;
@@ -213,6 +221,14 @@
             flex-shrink: 0;
         }
 
+        /* Fallback gradient when an image fails to load */
+        .img-fallback {
+            background: linear-gradient(135deg, #1B3B2B 0%, #2D5A43 55%, #B85D3B 100%);
+        }
+
+        /* =====================================================================
+           3. STICKY NAVIGATION & MOBILE DRAWER
+           ===================================================================== */
         .site-header {
             position: fixed;
             top: 0;
@@ -361,6 +377,9 @@
             color: var(--terracotta);
         }
 
+        /* =====================================================================
+           4. FULL-BLEED EDITORIAL HERO
+           ===================================================================== */
         .hero {
             position: relative;
             min-height: 100vh;
@@ -372,7 +391,7 @@
             background-color: var(--pine-dark);
             background-image:
                 linear-gradient(180deg, rgba(18, 40, 29, 0.68) 0%, rgba(18, 40, 29, 0.52) 48%, rgba(18, 40, 29, 0.92) 100%),
-                url('https://commons.wikimedia.org/wiki/Special:FilePath/Camp_John_Hay_Baguio_City.jpg?width=1400');
+                url('https://commons.wikimedia.org/wiki/Special:FilePath/Baguio_skyline_sunset_Kisad_(Baguio_City;_12-03-2022).jpg?width=1600');
             background-size: cover;
             background-position: center;
         }
@@ -444,13 +463,12 @@
         }
 
         /* =====================================================================
-           5. DESTINATIONS & HOSPITALITY PILLARS
+           5. DESTINATIONS SPOTLIGHT
            ===================================================================== */
         .spotlight-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 1.5rem;
-            margin-bottom: 3rem;
         }
 
         .spotlight-card {
@@ -470,7 +488,7 @@
         .spotlight-media {
             position: relative;
             aspect-ratio: 16 / 10;
-            background-color: var(--pine-dark);
+            background: linear-gradient(135deg, #1B3B2B 0%, #2D5A43 60%, #B85D3B 100%);
             overflow: hidden;
         }
 
@@ -486,7 +504,7 @@
         }
 
         .spotlight-body {
-            padding: 1.4rem 1.5rem 1.6rem;
+            padding: 1.45rem 1.55rem 1.65rem;
         }
 
         .spotlight-tag {
@@ -501,58 +519,20 @@
 
         .spotlight-title {
             font-family: var(--font-serif);
-            font-size: 1.55rem;
+            font-size: 1.6rem;
             font-weight: 600;
             color: var(--pine);
             margin-bottom: 0.45rem;
         }
 
         .spotlight-desc {
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             color: var(--muted);
-            line-height: 1.64;
-        }
-
-        .pillars-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 1rem;
-        }
-
-        .pillar-box {
-            background-color: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 1.35rem 1.2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.55rem;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .pillar-num {
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            color: var(--terracotta);
-        }
-
-        .pillar-box h3 {
-            font-family: var(--font-serif);
-            font-size: 1.28rem;
-            font-weight: 600;
-            color: var(--pine);
-            line-height: 1.2;
-        }
-
-        .pillar-box p {
-            font-size: 0.82rem;
-            color: var(--muted);
-            line-height: 1.58;
+            line-height: 1.66;
         }
 
         /* =====================================================================
-           6. THREE-DAY ECO-INCLUSIVE ITINERARY (VERTICAL STACK OF HORIZONTAL CARDS)
+           6. 3-DAY ECO-INCLUSIVE ITINERARY (VERTICAL STACK OF HORIZONTAL CARDS)
            ===================================================================== */
         .itinerary-top {
             display: flex;
@@ -566,7 +546,22 @@
         .itinerary-actions {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             gap: 0.75rem;
+        }
+
+        .saved-count-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: var(--radius-pill);
+            background-color: var(--terracotta);
+            color: var(--paper);
+            font-size: 0.7rem;
+            font-weight: 700;
         }
 
         .tab-bar {
@@ -608,7 +603,7 @@
 
         .stop-row {
             display: grid;
-            grid-template-columns: 340px 1fr;
+            grid-template-columns: 310px 1fr;
             gap: 1.85rem;
             align-items: center;
             background-color: var(--surface);
@@ -630,7 +625,7 @@
             width: 100%;
             border-radius: var(--radius-md);
             overflow: hidden;
-            background-color: var(--pine-dark);
+            background: linear-gradient(135deg, #1B3B2B 0%, #2D5A43 60%, #B85D3B 100%);
         }
 
         .stop-photo-wrap img {
@@ -661,7 +656,7 @@
         .stop-details {
             display: flex;
             flex-direction: column;
-            gap: 0.55rem;
+            gap: 0.5rem;
             padding-right: 0.75rem;
         }
 
@@ -752,7 +747,7 @@
             color: var(--pine);
             font-size: 0.75rem;
             font-weight: 600;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
         }
 
         .tribe-grid {
@@ -799,12 +794,13 @@
         }
 
         /* =====================================================================
-           8. RESPECT & INCLUSIVE COMMUNITY
+           8. RESPECT & COMMUNITY
            ===================================================================== */
         .charter-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 1.25rem;
+            margin-bottom: 2.5rem;
         }
 
         .charter-card {
@@ -857,8 +853,49 @@
             line-height: 1.66;
         }
 
+        .respect-guide {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem 2.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .respect-guide h3 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--pine);
+            margin-bottom: 1.15rem;
+        }
+
+        .respect-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem 2rem;
+            list-style: none;
+        }
+
+        .respect-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.91rem;
+            color: var(--charcoal);
+            line-height: 1.64;
+        }
+
+        .respect-bullet {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--terracotta);
+            margin-top: 0.52rem;
+            flex-shrink: 0;
+        }
+
         /* =====================================================================
-           10. CLIMATE REALITY & SUSTAINABILITY ROADMAP
+           9. CLIMATE & SUSTAINABILITY
            ===================================================================== */
         .climate-grid {
             display: grid;
@@ -1015,7 +1052,7 @@
         }
 
         /* =====================================================================
-           11. TRAVELER INSIGHTS & COMMUNITY SURVEY (READ-ONLY)
+           10. 2026 TRAVELER INSIGHTS (READ-ONLY)
            ===================================================================== */
         .kpi-strip {
             display: grid;
@@ -1148,7 +1185,7 @@
         }
 
         /* =====================================================================
-           12. CLEAN EDITORIAL FOOTER & TOAST
+           11. MINIMALIST FOOTER & TOAST
            ===================================================================== */
         .site-footer {
             background-color: var(--pine-dark);
@@ -1240,14 +1277,11 @@
         }
 
         /* =====================================================================
-           13. RESPONSIVE BREAKPOINTS & PRINT
+           12. RESPONSIVE BREAKPOINTS & PRINT
            ===================================================================== */
         @media (max-width: 1024px) {
             .spotlight-grid {
                 grid-template-columns: repeat(2, 1fr);
-            }
-            .pillars-grid {
-                grid-template-columns: repeat(3, 1fr);
             }
             .stop-row {
                 grid-template-columns: 280px 1fr;
@@ -1276,9 +1310,9 @@
             }
             .hero-stats,
             .spotlight-grid,
-            .pillars-grid,
             .stop-row,
             .tribe-grid,
+            .respect-list,
             .climate-grid,
             .charter-grid,
             .kpi-strip {
@@ -1288,6 +1322,7 @@
                 padding-right: 0;
             }
             .tribe-panel,
+            .respect-guide,
             .solutions-box,
             .analysis-box {
                 padding: 1.45rem;
@@ -1324,11 +1359,11 @@
             <nav aria-label="Primary Navigation">
                 <ul class="nav-links">
                     <li><a href="#destinations">Destinations</a></li>
-                    <li><a href="#itinerary">3-Day Itinerary</a></li>
+                    <li><a href="#itinerary">Itinerary</a></li>
                     <li><a href="#move-with-the-mountain">Move with the Mountain</a></li>
-                    <li><a href="#community">Respect &amp; Community</a></li>
-                    <li><a href="#climate">Climate Action</a></li>
-                    <li><a href="#insights">Traveler Insights</a></li>
+                    <li><a href="#community">Community</a></li>
+                    <li><a href="#climate">Climate</a></li>
+                    <li><a href="#insights">Insights</a></li>
                 </ul>
             </nav>
 
@@ -1356,11 +1391,11 @@
 
         <ul class="drawer-nav">
             <li><a href="#destinations" class="drawer-link">Destinations</a></li>
-            <li><a href="#itinerary" class="drawer-link">3-Day Itinerary</a></li>
+            <li><a href="#itinerary" class="drawer-link">Itinerary</a></li>
             <li><a href="#move-with-the-mountain" class="drawer-link">Move with the Mountain</a></li>
-            <li><a href="#community" class="drawer-link">Respect &amp; Community</a></li>
-            <li><a href="#climate" class="drawer-link">Climate Action</a></li>
-            <li><a href="#insights" class="drawer-link">Traveler Insights</a></li>
+            <li><a href="#community" class="drawer-link">Community</a></li>
+            <li><a href="#climate" class="drawer-link">Climate</a></li>
+            <li><a href="#insights" class="drawer-link">Insights</a></li>
         </ul>
 
         <a href="#itinerary" class="btn btn-primary drawer-link">Explore the 3-Day Plan</a>
@@ -1372,10 +1407,10 @@
              ===================================================================== -->
         <section id="top" class="hero">
             <div class="container hero-content">
-                <span class="hero-kicker">1,500 Meters Above Sea Level, Cordillera Administrative Region</span>
+                <span class="hero-kicker">1,500 Meters Above Sea Level, Benguet, Cordillera Highlands</span>
                 <h1 class="hero-title">Baguio, Slow and Steeped in Pine</h1>
                 <p class="hero-lead">
-                    A practical guide to walking the highlands responsibly, supporting local makers, and keeping the mountain air clean for the people who call it home.
+                    A practical guide to walking the mountain city responsibly, supporting local makers and coffee growers, and keeping the highland air clean for the people who call it home.
                 </p>
                 <div class="hero-actions">
                     <a href="#itinerary" class="btn btn-primary">
@@ -1394,87 +1429,57 @@
                 <div class="hero-stats">
                     <span class="hero-stat-item"><span class="hero-stat-dot"></span> 1,500m Average Elevation</span>
                     <span class="hero-stat-item"><span class="hero-stat-dot"></span> 2017 UNESCO Creative City</span>
-                    <span class="hero-stat-item"><span class="hero-stat-dot"></span> 15&deg;C to 23&deg;C Cool Mountain Climate</span>
+                    <span class="hero-stat-item"><span class="hero-stat-dot"></span> Cool Pine Air &amp; Walkable Streets</span>
                 </div>
             </div>
         </section>
 
         <!-- =====================================================================
-             3. DESTINATIONS & HOSPITALITY PILLARS
+             3. DESTINATIONS SPOTLIGHT
              ===================================================================== -->
         <section id="destinations" class="section reveal">
             <div class="container">
                 <div class="section-header">
-                    <span class="eyebrow">Destinations &amp; Hospitality</span>
-                    <h2 class="section-title">How Baguio Welcomes Its Guests</h2>
+                    <span class="eyebrow">Destinations Spotlight</span>
+                    <h2 class="section-title">A Mountain City Built for Walking</h2>
                     <p class="section-lead">
-                        Beyond its cool mountain weather, Baguio thrives on five pillars of local hospitality: small heritage stays, highland markets and food, walkable streets and public transit, Cordillera arts and crafts, and protected green spaces.
+                        Located around 1,500 meters above sea level in Benguet, Baguio City was designated a UNESCO Creative City for Crafts and Folk Art in 2017. Travelers come for its cool pine-scented air, locally roasted Benguet coffee, and walkable neighborhoods that reward slowing down.
                     </p>
                 </div>
 
-                <!-- 3-Card Featured Baguio Spotlight -->
                 <div class="spotlight-grid">
                     <article class="spotlight-card">
                         <div class="spotlight-media">
-                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Burnham_park_baguio.jpg?width=1000" alt="Burnham Park lagoon and gardens in Baguio City" loading="lazy">
+                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Burnham_Park,_Baguio_City,_Dec_2023.jpg?width=900" alt="Burnham Park lagoon and gardens in Baguio City" loading="lazy" onerror="this.style.opacity='0'; this.parentElement.classList.add('img-fallback');">
                         </div>
                         <div class="spotlight-body">
                             <span class="spotlight-tag">Public Green Space</span>
                             <h3 class="spotlight-title">Burnham Park</h3>
-                            <p class="spotlight-desc">The historic green heart of downtown Baguio, built for morning walks, cycling loops, and quiet afternoons beside the lagoon.</p>
+                            <p class="spotlight-desc">The historic green center of downtown Baguio, made for early morning walks, bicycle loops, and quiet afternoons beside the boating lagoon.</p>
                         </div>
                     </article>
 
                     <article class="spotlight-card">
                         <div class="spotlight-media">
-                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Session_Road,_Baguio.JPG?width=1000" alt="Session Road main avenue in downtown Baguio" loading="lazy">
+                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Camp_John_Hay_Baguio_City.jpg?width=900" alt="Pine forest trails at Camp John Hay in Baguio City" loading="lazy" onerror="this.style.opacity='0'; this.parentElement.classList.add('img-fallback');">
                         </div>
                         <div class="spotlight-body">
-                            <span class="spotlight-tag">Walkable Avenue</span>
-                            <h3 class="spotlight-title">Session Road</h3>
-                            <p class="spotlight-desc">Baguio's hillside main street, lined with independent bakeries, bookshops, and Pedestrian Sunday gatherings for local artists.</p>
+                            <span class="spotlight-tag">Forest Reserve</span>
+                            <h3 class="spotlight-title">Camp John Hay</h3>
+                            <p class="spotlight-desc">Shaded Benguet pine trails, cool forest paths, and open lawns that give walkers and families a calm break from city traffic.</p>
                         </div>
                     </article>
 
                     <article class="spotlight-card">
                         <div class="spotlight-media">
-                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Baguio_Botanical_Garden,_March_2023.jpg?width=1000" alt="Baguio Botanical Garden along Leonard Wood Road" loading="lazy">
+                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bencab_Museum_in_Benguet,_Philippines.JPG?width=900" alt="BenCab Museum overlooking the hills of Tuba, Benguet" loading="lazy" onerror="this.style.opacity='0'; this.parentElement.classList.add('img-fallback');">
                         </div>
                         <div class="spotlight-body">
-                            <span class="spotlight-tag">Botanical Heritage</span>
-                            <h3 class="spotlight-title">Baguio Botanical Garden</h3>
-                            <p class="spotlight-desc">Terraced flowerbeds, shaded pine walkways, and traditional Cordillera huts set along Leonard Wood Road.</p>
+                            <span class="spotlight-tag">Art &amp; Heritage</span>
+                            <h3 class="spotlight-title">BenCab Museum</h3>
+                            <p class="spotlight-desc">Four levels of contemporary Philippine art and Cordillera ethnographic collections set beside an eco-trail garden and organic farm.</p>
                         </div>
                     </article>
-                </div>
-
-                <!-- 5 Core Pillars of Local Hospitality -->
-                <div class="pillars-grid">
-                    <div class="pillar-box">
-                        <span class="pillar-num">01</span>
-                        <h3>Heritage Stays</h3>
-                        <p>Family-run inns and mountain lodges that prioritize natural ventilation and water conservation.</p>
-                    </div>
-                    <div class="pillar-box">
-                        <span class="pillar-num">02</span>
-                        <h3>Highland Markets &amp; Food</h3>
-                        <p>Benguet Arabica roasters, heirloom rice, and fresh upland produce sold directly by local growers.</p>
-                    </div>
-                    <div class="pillar-box">
-                        <span class="pillar-num">03</span>
-                        <h3>Public Mobility &amp; Walking</h3>
-                        <p>Compact downtown routes, local jeepneys, and car-free Sundays that reduce traffic congestion.</p>
-                    </div>
-                    <div class="pillar-box">
-                        <span class="pillar-num">04</span>
-                        <h3>Cordillera Arts &amp; Crafts</h3>
-                        <p>Woven textiles, woodcarving, and galleries recognized by UNESCO for Crafts and Folk Art.</p>
-                    </div>
-                    <div class="pillar-box">
-                        <span class="pillar-num">05</span>
-                        <h3>Protected Green Spaces</h3>
-                        <p>Public parks, pine trails, and watersheds cared for by barangays and environmental groups.</p>
-                    </div>
                 </div>
             </div>
         </section>
@@ -1482,7 +1487,7 @@
         <div class="container"><div class="divider"></div></div>
 
         <!-- =====================================================================
-             4. THREE-DAY ECO-INCLUSIVE ITINERARY (VERTICAL LIST WITH REAL PHOTOS)
+             4. 3-DAY ECO-INCLUSIVE ITINERARY (VERTICAL STACK OF HORIZONTAL CARDS)
              ===================================================================== -->
         <section id="itinerary" class="section reveal">
             <div class="container">
@@ -1501,6 +1506,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/>
                             </svg>
                             <span id="save-day-label">Save Day to My Trip</span>
+                            <span class="saved-count-badge" id="saved-count-badge" aria-label="Saved days count">0</span>
                         </button>
                         <button type="button" id="print-guide-btn" class="btn btn-pine">
                             <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
@@ -1513,12 +1519,12 @@
 
                 <!-- Interactive Day Switcher Tabs -->
                 <div class="tab-bar" role="tablist" aria-label="3-Day Itinerary">
-                    <button type="button" class="tab-btn day-tab active" data-day="0" role="tab" aria-selected="true">Day 1: City Heritage &amp; Markets</button>
+                    <button type="button" class="tab-btn day-tab active" data-day="0" role="tab" aria-selected="true">Day 1: Downtown &amp; Markets</button>
                     <button type="button" class="tab-btn day-tab" data-day="1" role="tab" aria-selected="false">Day 2: Pine Trails &amp; Overlooks</button>
-                    <button type="button" class="tab-btn day-tab" data-day="2" role="tab" aria-selected="false">Day 3: Art Villages &amp; Gardens</button>
+                    <button type="button" class="tab-btn day-tab" data-day="2" role="tab" aria-selected="false">Day 3: Art Villages &amp; Landmarks</button>
                 </div>
 
-                <!-- Single Vertical Line of Horizontal Stop Cards -->
+                <!-- Single Vertical Column of Horizontal Stop Cards -->
                 <div class="itinerary-list" id="itinerary-list">
                     <!-- Populated by JavaScript -->
                 </div>
@@ -1532,9 +1538,9 @@
             <div class="container">
                 <div class="section-header">
                     <span class="eyebrow">Move with the Mountain</span>
-                    <h2 class="section-title">Indigenous Movement &amp; Heritage</h2>
+                    <h2 class="section-title">Indigenous Movement &amp; Active Living</h2>
                     <p class="section-lead">
-                        Baguio regularly hosts cultural exchange gatherings that bring together indigenous performers from across the country. Explore active movement traditions from four Mindanao Lumad communities: Manobo, Bagobo, Mansaka, and T'boli.
+                        While visitors travel through Baguio's highlands, Filipino eco-cultural wellness embraces indigenous movement traditions across the country. Here we highlight four respected Mindanao Lumad communities: Manobo, Bagobo, Mansaka, and T'boli.
                     </p>
                 </div>
 
@@ -1552,49 +1558,15 @@
         </section>
 
         <!-- =====================================================================
-             6. RESPECT & INCLUSIVE COMMUNITY
+             6. RESPECT & COMMUNITY
              ===================================================================== -->
         <section id="community" class="section reveal">
             <div class="container">
                 <div class="section-header">
-                    <span class="eyebrow">Baguio in Motion</span>
-                    <h2 class="section-title">Destination Film</h2>
-                    <p class="section-lead">
-                        Take a visual walk through Baguio's pine trails, historic avenues, and mountain mornings before you pack your bag.
-                    </p>
-                </div>
-
-                <div class="film-frame" id="film-frame">
-                    <div class="film-poster" id="film-poster">
-                        <button type="button" class="play-btn" id="film-play-btn" aria-label="Play Baguio Destination Film">
-                            <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M8 5.14v14l11-7-11-7z"/>
-                            </svg>
-                        </button>
-                        <h3>Watch Baguio in Motion</h3>
-                        <p>Click Play to start the featured film, or preview any YouTube link directly inside this frame.</p>
-                    </div>
-                    <div class="film-embed-container" id="film-embed"></div>
-                </div>
-
-                <div class="film-inline-bar" id="film-inline-bar">
-                    <input type="url" id="film-url-input" class="film-input" placeholder="Paste a YouTube link (youtube.com/watch?v=... or youtu.be/...) to preview">
-                    <button type="button" id="film-load-btn" class="btn btn-primary">Load Video</button>
-                    <button type="button" id="film-reset-btn" class="btn btn-outline-dark">Reset</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             7. RESPECT & INCLUSIVE COMMUNITY
-             ===================================================================== -->
-        <section id="community" class="section section-mist reveal">
-            <div class="container">
-                <div class="section-header">
                     <span class="eyebrow">Respect &amp; Community</span>
-                    <h2 class="section-title">A Civic Charter for Every Visitor</h2>
+                    <h2 class="section-title">Inclusive and Responsible Citizenship</h2>
                     <p class="section-lead">
-                        Responsible travel starts with how we treat the people who live and work in Baguio every day. These four commitments guide a safe, welcoming, and community-first stay.
+                        Responsible travel begins with how we treat the residents, workers, and fellow guests we meet every day. These four pillars guide a safe, equal, and welcoming stay in Baguio.
                     </p>
                 </div>
 
@@ -1605,9 +1577,9 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
                             </svg>
                         </div>
-                        <h3>Gender Respect &amp; Safe Public Spaces</h3>
-                        <span class="charter-sub">Ordinance No. 13, Series of 2017</span>
-                        <p>Baguio City Ordinance No. 13, Series of 2017 is the city's Anti-Discrimination Ordinance protecting all residents and visitors regardless of SOGIE, ethnicity, disability, or background across hotels, workplaces, and public spaces.</p>
+                        <h3>Respect for All Genders</h3>
+                        <span class="charter-sub">Safe Public Spaces</span>
+                        <p>Welcome and respect people of all genders and identities across hotels, cafes, parks, and public transit without bias or judgment.</p>
                     </article>
 
                     <article class="charter-card">
@@ -1616,9 +1588,9 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
                             </svg>
                         </div>
-                        <h3>Indigenous Cultural Dignity</h3>
-                        <span class="charter-sub">Heritage Respect</span>
-                        <p>Treat Cordillera and Filipino indigenous attire, woven textiles, and sacred spaces with genuine respect. Always ask permission before photographing elders, artisans, or cultural performers.</p>
+                        <h3>Equality &amp; Cultural Dignity</h3>
+                        <span class="charter-sub">Heritage Care</span>
+                        <p>Honor Cordillera and Filipino indigenous attire, woven crafts, and sacred sites. Always ask permission before taking photos of elders or artisans.</p>
                     </article>
 
                     <article class="charter-card">
@@ -1627,9 +1599,9 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
                             </svg>
                         </div>
-                        <h3>Civic &amp; Responsible Participation</h3>
+                        <h3>Civic Participation</h3>
                         <span class="charter-sub">Fair Local Support</span>
-                        <p>Follow local city ordinances, honor pedestrian zones on Session Road, and pay fair rates to community tour guides, local weavers, and public transport drivers.</p>
+                        <p>Follow local city rules, respect pedestrian lanes on Session Road, and pay fair prices to community guides, weavers, and jeepney drivers.</p>
                     </article>
 
                     <article class="charter-card">
@@ -1638,10 +1610,33 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253"/>
                             </svg>
                         </div>
-                        <h3>Active Community Care</h3>
-                        <span class="charter-sub">Daily Habits</span>
-                        <p>Leave zero waste in public parks and markets, conserve highland water during your stay, and choose walking or public transit over private cars whenever possible.</p>
+                        <h3>Community Stewardship</h3>
+                        <span class="charter-sub">Shared Care</span>
+                        <p>Keep parks and sidewalks free of litter, conserve highland water at your lodge, and support small family-owned businesses over chain stores.</p>
                     </article>
+                </div>
+
+                <!-- Practical Guide -->
+                <div class="respect-guide">
+                    <h3>How to Travel Respectfully in Baguio</h3>
+                    <ul class="respect-list">
+                        <li>
+                            <span class="respect-bullet"></span>
+                            <span>Walk downtown routes or take local jeepneys and taxis instead of bringing extra private vehicles into congested streets.</span>
+                        </li>
+                        <li>
+                            <span class="respect-bullet"></span>
+                            <span>Pack a reusable shopping bag and water tumbler so you can easily follow local plastic regulations at public markets.</span>
+                        </li>
+                        <li>
+                            <span class="respect-bullet"></span>
+                            <span>Keep noise levels low in residential neighborhoods, religious landmarks, and quiet forest trails.</span>
+                        </li>
+                        <li>
+                            <span class="respect-bullet"></span>
+                            <span>Buy coffee, produce, and handwoven textiles directly from local growers and artisans without aggressively haggling down fair prices.</span>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -1649,32 +1644,20 @@
         <div class="container"><div class="divider"></div></div>
 
         <!-- =====================================================================
-             7. CLIMATE REALITY & SUSTAINABILITY ROADMAP
+             7. CLIMATE & SUSTAINABILITY
              ===================================================================== -->
-        <section id="climate" class="section reveal">
+        <section id="climate" class="section section-mist reveal">
             <div class="container">
                 <div class="section-header">
-                    <span class="eyebrow">Climate Action</span>
-                    <h2 class="section-title">Climate Reality &amp; Sustainability Roadmap</h2>
+                    <span class="eyebrow">Climate &amp; Sustainability</span>
+                    <h2 class="section-title">Protecting Baguio's Highland Environment</h2>
                     <p class="section-lead">
-                        Protecting Baguio's cool climate and mountain watersheds requires practical steps from local government, businesses, and every person who visits the highlands.
+                        Keeping Baguio cool, green, and safe requires practical action from local government, hospitality businesses, and every visitor who enjoys the mountains.
                     </p>
                 </div>
 
-                <!-- 2x2 Grid of Climate Challenges -->
+                <!-- 2x2 Grid of Environmental Realities -->
                 <div class="climate-grid">
-                    <article class="climate-card">
-                        <div class="climate-badge">
-                            <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3>Intensified Typhoons &amp; Slope Instability</h3>
-                            <p>Heavy monsoon rains and stronger typhoons saturate Baguio's steep terrain, increasing the risk of landslides, road closures, and localized flooding.</p>
-                        </div>
-                    </article>
-
                     <article class="climate-card">
                         <div class="climate-badge">
                             <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
@@ -1682,8 +1665,20 @@
                             </svg>
                         </div>
                         <div>
-                            <h3>Urban Heat Island &amp; Pine Canopy Loss</h3>
-                            <p>Dense concrete construction and shrinking pine tree cover trap daytime heat, gradually raising temperatures in crowded commercial districts.</p>
+                            <h3>Warmer Dry Seasons &amp; Urban Heat Islands</h3>
+                            <p>Dense concrete buildings and shrinking green spaces trap daytime heat, pushing dry-season temperatures higher across busy commercial areas.</p>
+                        </div>
+                    </article>
+
+                    <article class="climate-card">
+                        <div class="climate-badge">
+                            <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Heavier Monsoon Rains &amp; Landslide Risk</h3>
+                            <p>Intense rainfall during the wet season saturates steep mountain slopes, raising the risk of landslides, road closures, and drainage overflow.</p>
                         </div>
                     </article>
 
@@ -1694,8 +1689,8 @@
                             </svg>
                         </div>
                         <div>
-                            <h3>Dry-Season Water Stress</h3>
-                            <p>High visitor demand during summer months puts pressure on highland reservoirs and springs, making rainwater storage and daily conservation essential.</p>
+                            <h3>Pressure on Benguet Pine Tree Cover</h3>
+                            <p>Rapid urban expansion puts constant strain on mature Benguet pines and local watersheds that naturally cool the city and hold hillside soil in place.</p>
                         </div>
                     </article>
 
@@ -1706,18 +1701,18 @@
                             </svg>
                         </div>
                         <div>
-                            <h3>Traffic Emissions &amp; Air Quality</h3>
-                            <p>Weekend surges of private cars slow down narrow mountain roads and concentrate exhaust fumes along downtown corridors.</p>
+                            <h3>Traffic Emissions &amp; Peak-Season Waste</h3>
+                            <p>Holiday surges bring heavy vehicle exhaust along narrow highland roads and sharp spikes in disposable food packaging and solid waste.</p>
                         </div>
                     </article>
                 </div>
 
-                <!-- Interactive 3-Tab Solution Explorer -->
+                <!-- Interactive 3-Tab Solution Panel -->
                 <div class="solutions-box">
                     <div class="tab-bar" role="tablist" aria-label="Sustainability Solutions">
-                        <button type="button" class="tab-btn sol-tab active" data-sol="0" role="tab" aria-selected="true">Renewable Energy Solutions</button>
-                        <button type="button" class="tab-btn sol-tab" data-sol="1" role="tab" aria-selected="false">Sustainable Tourism Practices</button>
-                        <button type="button" class="tab-btn sol-tab" data-sol="2" role="tab" aria-selected="false">Community Reforestation</button>
+                        <button type="button" class="tab-btn sol-tab active" data-sol="0" role="tab" aria-selected="true">Everyday Eco-Practices</button>
+                        <button type="button" class="tab-btn sol-tab" data-sol="1" role="tab" aria-selected="false">Renewable Energy Solutions</button>
+                        <button type="button" class="tab-btn sol-tab" data-sol="2" role="tab" aria-selected="false">Conservation Programs</button>
                     </div>
 
                     <div class="sol-content" id="sol-panel">
@@ -1739,28 +1734,28 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Highland Solar PV &amp; Street Lighting</td>
-                                <td>City Energy Office, Local Hotels, Public Market Cooperatives</td>
-                                <td>2026 to 2028</td>
-                                <td>Lower grid power demand across hospitality venues and reliable solar lighting along public parks and walkways.</td>
-                            </tr>
-                            <tr>
                                 <td>Plastic-Free Markets &amp; Refill Network</td>
                                 <td>City Environment Office, Market Vendors, Civic Youth Groups</td>
                                 <td>2026 to 2027</td>
-                                <td>Reduced single-use plastic waste during peak travel seasons and cleaner city drainage channels.</td>
+                                <td>Stronger compliance with Ordinance No. 13, Series of 2017 and less single-use plastic waste during peak travel months.</td>
                             </tr>
                             <tr>
-                                <td>Rainwater Harvesting &amp; Trail Limits</td>
-                                <td>Baguio Water District, Eco-Lodges, Park Management Teams</td>
+                                <td>Highland Solar PV &amp; Trail Lighting</td>
+                                <td>City Energy Office, Local Lodges, Public Market Cooperatives</td>
+                                <td>2026 to 2028</td>
+                                <td>Lower grid power demand across hospitality venues and reliable solar streetlamps along public parks and walkways.</td>
+                            </tr>
+                            <tr>
+                                <td>Clean Transit &amp; Electric Jeepney Corridors</td>
+                                <td>Transport Cooperatives, City Traffic Office, Tourism Council</td>
                                 <td>2026 to 2029</td>
-                                <td>Steadier dry-season water reserves and healthier soil and vegetation along high-traffic pine trails.</td>
+                                <td>Cleaner air along downtown avenues and smoother pedestrian-friendly access on weekends.</td>
                             </tr>
                             <tr>
-                                <td>Native Benguet Pine &amp; Watershed Stewardship</td>
+                                <td>Busol &amp; Camp John Hay Watershed Reforestation</td>
                                 <td>DENR Cordillera, Barangay Nurseries, Community Volunteers</td>
                                 <td>2026 to 2030</td>
-                                <td>Expanded native pine canopy, stronger slope stability, and protected watershed areas around the city.</td>
+                                <td>Expanded native Benguet pine cover, healthier watershed soil, and stronger slope protection.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1769,57 +1764,57 @@
         </section>
 
         <!-- =====================================================================
-             9. TRAVELER INSIGHTS & COMMUNITY SURVEY (READ-ONLY)
+             8. 2026 TRAVELER INSIGHTS (READ-ONLY)
              ===================================================================== -->
-        <section id="insights" class="section section-mist reveal">
+        <section id="insights" class="section reveal">
             <div class="container">
                 <div class="section-header">
-                    <span class="eyebrow">Traveler Insights</span>
+                    <span class="eyebrow">2026 Traveler Insights</span>
                     <h2 class="section-title">Community &amp; Traveler Survey Findings</h2>
                     <p class="section-lead">
                         Results gathered from 100 community and traveler respondents highlighting favorite Baguio destinations, active wellness habits, climate awareness, and support for safe, inclusive spaces.
                     </p>
                 </div>
 
-                <!-- 4-Metric Infographic Summary Strip -->
+                <!-- 4-KPI Infographic Strip -->
                 <div class="kpi-strip">
                     <div class="kpi-card">
-                        <div class="kpi-value">94%</div>
-                        <div class="kpi-label">Climate Change Awareness</div>
-                        <div class="kpi-sub">Based on n = 100 respondents</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-value">96%</div>
-                        <div class="kpi-label">Support for Gender Equality &amp; Safe Spaces</div>
-                        <div class="kpi-sub">Respect for all visitors and residents</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-value">88%</div>
-                        <div class="kpi-label">Prefer Walking &amp; Active Eco-Tours</div>
-                        <div class="kpi-sub">Choose active movement over car tours</div>
+                        <div class="kpi-value">100</div>
+                        <div class="kpi-label">Respondents Surveyed</div>
+                        <div class="kpi-sub">Students, residents, and travelers</div>
                     </div>
                     <div class="kpi-card">
                         <div class="kpi-value">82%</div>
-                        <div class="kpi-label">Top Favorite Category: Parks &amp; Pine Trails</div>
-                        <div class="kpi-sub">Prefer open green spaces and nature</div>
+                        <div class="kpi-label">Prefer Nature Parks &amp; Trails</div>
+                        <div class="kpi-sub">Top choice over indoor malls</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value">94%</div>
+                        <div class="kpi-label">Climate Change Awareness</div>
+                        <div class="kpi-sub">Recognize local environmental risks</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value">96%</div>
+                        <div class="kpi-label">Support Inclusive Spaces</div>
+                        <div class="kpi-sub">Respect for all genders and identities</div>
                     </div>
                 </div>
 
-                <!-- Two Read-Only Chart.js Graphs Side by Side -->
+                <!-- Two Responsive Chart.js Graphs Side by Side -->
                 <div class="charts-grid">
                     <div class="chart-card">
-                        <h3>Mga Paboritong Pasyalan sa Baguio</h3>
-                        <p class="chart-sub">Bahagdan ng mga kalahok ayon sa pinipiling pasyalan (n = 100)</p>
+                        <h3>Favorite Baguio Destinations &amp; Wellness Activities</h3>
+                        <p class="chart-sub">Percentage of respondents selecting each top spot or activity (n = 100)</p>
                         <div class="chart-canvas-wrap" id="bar-canvas-wrap">
                             <canvas id="barChart"></canvas>
                         </div>
                         <div class="chart-fallback" id="bar-fallback">
                             <div class="fb-row">
-                                <div class="fb-head"><span>Burnham Park</span><span>34%</span></div>
+                                <div class="fb-head"><span>Burnham Park Walking &amp; Cycling</span><span>34%</span></div>
                                 <div class="fb-track"><div class="fb-fill" style="width: 34%;"></div></div>
                             </div>
                             <div class="fb-row">
-                                <div class="fb-head"><span>Camp John Hay</span><span>26%</span></div>
+                                <div class="fb-head"><span>Camp John Hay Pine Trail</span><span>26%</span></div>
                                 <div class="fb-track"><div class="fb-fill" style="width: 26%;"></div></div>
                             </div>
                             <div class="fb-row">
@@ -1827,48 +1822,44 @@
                                 <div class="fb-track"><div class="fb-fill accent" style="width: 18%;"></div></div>
                             </div>
                             <div class="fb-row">
-                                <div class="fb-head"><span>Mines View Park</span><span>12%</span></div>
+                                <div class="fb-head"><span>BenCab &amp; Tam-Awan Art Walk</span><span>12%</span></div>
                                 <div class="fb-track"><div class="fb-fill" style="width: 12%;"></div></div>
                             </div>
                             <div class="fb-row">
-                                <div class="fb-head"><span>BenCab &amp; Tam-Awan</span><span>10%</span></div>
+                                <div class="fb-head"><span>Cultural Dance &amp; Movement</span><span>10%</span></div>
                                 <div class="fb-track"><div class="fb-fill" style="width: 10%;"></div></div>
                             </div>
                         </div>
                     </div>
 
                     <div class="chart-card">
-                        <h3>Pangunahing Gawaing Pampalusog at Kamalayan</h3>
-                        <p class="chart-sub">Bahagdan ng mga kalahok ayon sa pangunahing gawaing pampalusog (n = 100)</p>
+                        <h3>Climate Awareness &amp; Gender Inclusivity Support</h3>
+                        <p class="chart-sub">Share of respondents expressing strong awareness and advocacy support</p>
                         <div class="chart-canvas-wrap" id="doughnut-canvas-wrap">
                             <canvas id="doughnutChart"></canvas>
                         </div>
                         <div class="chart-fallback" id="doughnut-fallback">
                             <div class="fb-row">
-                                <div class="fb-head"><span>Paglalakad at Hiking</span><span>42%</span></div>
-                                <div class="fb-track"><div class="fb-fill" style="width: 42%;"></div></div>
+                                <div class="fb-head"><span>Strong Climate Awareness</span><span>48%</span></div>
+                                <div class="fb-track"><div class="fb-fill" style="width: 48%;"></div></div>
                             </div>
                             <div class="fb-row">
-                                <div class="fb-head"><span>Pagbibisikleta at Boating</span><span>24%</span></div>
-                                <div class="fb-track"><div class="fb-fill accent" style="width: 24%;"></div></div>
+                                <div class="fb-head"><span>Gender Inclusivity Support</span><span>46%</span></div>
+                                <div class="fb-track"><div class="fb-fill accent" style="width: 46%;"></div></div>
                             </div>
                             <div class="fb-row">
-                                <div class="fb-head"><span>Tradisyunal na Sayaw at Kultura</span><span>20%</span></div>
-                                <div class="fb-track"><div class="fb-fill" style="width: 20%;"></div></div>
-                            </div>
-                            <div class="fb-row">
-                                <div class="fb-head"><span>Pagbisita sa Eco-Farms</span><span>14%</span></div>
-                                <div class="fb-track"><div class="fb-fill" style="width: 14%;"></div></div>
+                                <div class="fb-head"><span>Neutral or Undecided</span><span>6%</span></div>
+                                <div class="fb-track"><div class="fb-fill" style="width: 6%;"></div></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Concise Natural Filipino Data Interpretation -->
+                <!-- Natural Data Interpretation in Filipino -->
                 <div class="analysis-box">
                     <h3>Interpretasyon ng Datos</h3>
                     <p>
-                        Batay sa sagot ng 100 kalahok, pinakapaboritong pasyalan sa Baguio ang Burnham Park (34%) at Camp John Hay (26%), na sinusundan ng Baguio Botanical Garden (18%), Mines View Park (12%), at BenCab at Tam-Awan (10%). Ipinapakita ng datos na malaking bahagi ng mga bisita ang pumipili sa mga parke at pine trail upang maglakad at mag-hiking (42%), magbisikleta at mag-boating (24%), makilahok sa tradisyunal na sayaw at kultura (20%), at bumisita sa mga eco-farm (14%). Kasabay nito, mataas ang kamalayan sa climate change (94%) at ang suporta sa pagkakapantay-pantay ng kasarian at ligtas na espasyo (96%), na nagpapatunay na handa ang publiko sa responsable, malusog, at inklusibong turismo sa lungsod.
+                        Batay sa sagot ng 100 kalahok, malinaw na pinakapaboritong pasyalan at gawaing pampalusog sa Baguio ang paglalakad at pagbibisikleta sa Burnham Park (34%) at ang paglalakad sa mga pine trail ng Camp John Hay (26%), na sinusundan ng Baguio Botanical Garden (18%), BenCab at Tam-Awan (12%), at mga gawaing may kinalaman sa tradisyunal na sayaw at kultura (10%). Ipinapakita ng datos na 82% ng mga sumagot ang mas pumipili sa mga parke at likas na pasyalan kaysa sa mga saradong gusali. Bukod dito, napakataas ng kamalayan sa climate change (94%) at ng suporta para sa paggalang sa lahat ng kasarian at ligtas na espasyo (96%), na nagpapatunay na handa ang komunidad at mga bisita na itaguyod ang responsable at inklusibong turismo sa lungsod.
                     </p>
                 </div>
             </div>
@@ -1876,7 +1867,7 @@
     </main>
 
     <!-- =====================================================================
-         10. CLEAN EDITORIAL FOOTER
+         9. MINIMALIST FOOTER
          ===================================================================== -->
     <footer class="site-footer">
         <div class="container">
@@ -1892,30 +1883,30 @@
                 </div>
 
                 <div>
-                    <h4 class="footer-col-title">Quick Links</h4>
+                    <h4 class="footer-col-title">Navigation</h4>
                     <ul class="footer-nav" aria-label="Footer Navigation">
                         <li><a href="#destinations">Destinations</a></li>
                         <li><a href="#itinerary">3-Day Itinerary</a></li>
                         <li><a href="#move-with-the-mountain">Move with the Mountain</a></li>
                         <li><a href="#community">Respect &amp; Community</a></li>
-                        <li><a href="#climate">Climate Action</a></li>
-                        <li><a href="#insights">Traveler Insights</a></li>
+                        <li><a href="#climate">Climate &amp; Sustainability</a></li>
+                        <li><a href="#insights">2026 Traveler Insights</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="footer-col-title">Visitor Reminders</h4>
+                    <h4 class="footer-col-title">Eco-Travel Reminder</h4>
                     <p class="footer-info">
                         Baguio City Tourism Office: Governor Pack Road, Baguio City.<br>
                         Emergency Assistance: Dial 911 or contact the Baguio City Disaster Risk Reduction and Management Office.<br>
-                        Weather Note: Pack a light rain jacket and sturdy walking shoes year-round.
+                        Weather Note: Pack a light rain jacket and comfortable walking shoes year-round.
                     </p>
                 </div>
             </div>
 
             <div class="footer-bottom">
                 <p>Visit Baguio Eco-Inclusive Tourism Guide</p>
-                <p>Baguio City, Cordillera Administrative Region, Philippines</p>
+                <p>Baguio City, Benguet, Cordillera Administrative Region, Philippines</p>
             </div>
         </div>
     </footer>
@@ -1977,7 +1968,7 @@
             };
 
             // --- 5. SAFE STORAGE HELPER FOR SAVED ITINERARY DAYS ---
-            const STORAGE_KEY = 'visitBaguio_savedDays_v1';
+            const STORAGE_KEY = 'visitBaguio_savedDays_v2';
             let memorySavedDays = [];
 
             const loadSavedDays = () => {
@@ -2004,39 +1995,39 @@
                 [
                     {
                         step: '01',
-                        time: '7:30 AM to 9:30 AM',
+                        time: '7:00 AM to 9:30 AM',
                         category: 'Public Park',
                         name: 'Burnham Park',
                         area: 'Jose Abad Santos Drive, Downtown Baguio',
-                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Burnham_park_baguio.jpg?width=900',
-                        desc: 'Start early by walking the lakeside loop, renting a bicycle, or rowing across Burnham Lagoon before midday crowds gather. Stick to designated pathways and bring a refillable bottle instead of buying single-use plastics.'
+                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Burnham_Park,_Baguio_City,_Dec_2023.jpg?width=900',
+                        desc: 'Begin the morning walking the lakeside loop, renting a bicycle, or rowing across Burnham Lagoon while the mountain air is crisp. Stay on marked pathways and carry a reusable water bottle.'
                     },
                     {
                         step: '02',
-                        time: '10:00 AM to 11:15 AM',
+                        time: '10:00 AM to 12:30 PM',
+                        category: 'Historic Avenue',
+                        name: 'Session Road',
+                        area: 'Central Business District, Baguio City',
+                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Session_Road_top_view_(Baguio_City;_02-25-2024).jpg?width=900',
+                        desc: 'Walk uphill along Baguio\'s main street to browse local bookshops, bakeries, and independent coffee roasters. On Pedestrian Sundays, the avenue closes to cars and opens to local musicians and artists.'
+                    },
+                    {
+                        step: '03',
+                        time: '2:00 PM to 3:30 PM',
                         category: 'Heritage Landmark',
                         name: 'Baguio Cathedral',
                         area: 'Mount Mary Hill, Session Road Area',
                         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Baguio_Cathedral_-_Our_Lady_of_Atonement_Cathedral.jpg?width=900',
-                        desc: 'Climb the steps up Mount Mary Hill to see the rose-colored twin spires of Our Lady of the Atonement Cathedral overlooking downtown. Keep voices low inside the sanctuary and respect ongoing parish services.'
-                    },
-                    {
-                        step: '03',
-                        time: '12:00 PM to 2:30 PM',
-                        category: 'Historic Avenue',
-                        name: 'Session Road',
-                        area: 'Central Business District, Baguio City',
-                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Session_Road,_Baguio.JPG?width=900',
-                        desc: "Walk Baguio's historic main avenue for lunch at independent cafes and bakeries, especially lively on Pedestrian Sundays when cars give way to local artists and buskers. Exploring on foot eases downtown traffic congestion."
+                        desc: 'Climb the stone staircase up Mount Mary Hill to see the rose-colored twin spires of Our Lady of the Atonement Cathedral overlooking downtown. Keep voices quiet inside and respect ongoing services.'
                     },
                     {
                         step: '04',
-                        time: '3:00 PM to 5:00 PM',
-                        category: 'Local Market',
-                        name: 'Baguio City Public Market',
-                        area: 'Magsaysay Avenue, Baguio City',
-                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Baguio_City_Market_-_Vegetable_Proper.jpg?width=900',
-                        desc: 'Browse stalls packed with Benguet Arabica coffee beans, highland vegetables, heirloom rice, and woven goods straight from Cordillera growers. Bring your own reusable eco-bag and buy directly from small vendors.'
+                        time: '6:30 PM to 9:00 PM',
+                        category: 'Night Market',
+                        name: 'Harrison Road Night Market',
+                        area: 'Harrison Road, Downtown Baguio',
+                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Baguio_city_proper,_Harrison_Road_(Baguio_City;_12-04-2022).jpg?width=900',
+                        desc: 'Stroll through rows of thrift clothing stalls and local street food vendors once the road closes to evening traffic. Bring a reusable eco-bag for purchases and dispose of food wrappers in proper bins.'
                     }
                 ],
                 [
@@ -2044,28 +2035,28 @@
                         step: '01',
                         time: '7:00 AM to 9:30 AM',
                         category: 'Pine Trail',
-                        name: 'Camp John Hay',
+                        name: 'Camp John Hay Yellow Trail',
                         area: 'Loakan Road, Baguio City',
                         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Camp_John_Hay_Baguio_City.jpg?width=900',
-                        desc: 'Spend the morning hiking the Yellow Trail beneath mature Benguet pines, stopping by the Butterfly Sanctuary and open picnic grounds. Stay strictly on marked trails to protect forest undergrowth and pack out everything you bring in.'
+                        desc: 'Hike the shaded Yellow Trail beneath mature Benguet pines for steady morning exercise and clean forest air. Stay strictly on the marked footpath so young seedlings and undergrowth stay undisturbed.'
                     },
                     {
                         step: '02',
-                        time: '10:00 AM to 11:30 AM',
+                        time: '10:30 AM to 12:00 PM',
                         category: 'Botanical Park',
                         name: 'Baguio Botanical Garden',
                         area: 'Leonard Wood Road, Baguio City',
-                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Baguio_Botanical_Garden,_March_2023.jpg?width=900',
-                        desc: 'Stroll along Leonard Wood Road through terraced highland flowerbeds, historic tunnels, and traditional Cordillera architectural replicas. Pause to read the cultural markers that explain the heritage of the mountain provinces.'
+                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Botanical_Garden_of_Baguio.jpg?width=900',
+                        desc: 'Walk through terraced highland flowerbeds, historic tunnels, and traditional Cordillera architectural replicas along Leonard Wood Road. Take time to read the cultural markers throughout the garden.'
                     },
                     {
                         step: '03',
-                        time: '1:00 PM to 3:00 PM',
+                        time: '1:30 PM to 3:00 PM',
                         category: 'Civic Landmark',
-                        name: 'Wright Park & The Mansion',
+                        name: 'The Mansion',
                         area: 'Romulo Drive, Pacdal, Baguio City',
-                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Wright_Park_in_front_of_the_Mansion_House,_Baguio_City.jpg?width=900',
-                        desc: 'Walk the length of the Pool of Pines facing the ornate gates of The Mansion, the official summer residence of the Philippine President. Take time to admire the grounds on foot rather than idling a private vehicle along the narrow curb.'
+                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Mansion_-_Baguio_City.jpg?width=900',
+                        desc: 'Visit the ornate gates and well-kept grounds of The Mansion, the official summer residence of the Philippine President. Explore the surrounding sidewalks on foot rather than idling a car along the narrow curb.'
                     },
                     {
                         step: '04',
@@ -2074,45 +2065,45 @@
                         name: 'Mines View Park',
                         area: 'Outlook Drive, Baguio City',
                         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mines_View_Park,_Baguio_City.jpg?width=900',
-                        desc: 'Look out over the deep valleys and old mining ridges of Itogon, Benguet as afternoon mist settles across the slopes. Support nearby plant stalls and snack vendors while keeping the viewing deck clear of litter.'
+                        desc: 'Look out across the deep valleys and mountain ridges of Itogon, Benguet as afternoon mist settles over the slopes. Support nearby plant stalls and snack vendors while keeping the viewing deck clean.'
                     }
                 ],
                 [
                     {
                         step: '01',
-                        time: '7:30 AM to 9:30 AM',
-                        category: 'Eco Park',
-                        name: 'Mirador Heritage and Eco Park',
-                        area: 'Mirador Hill, Dominican Hill, Baguio City',
-                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Mirador_Heritage_Eco_park.jpg?width=900',
-                        desc: 'Climb the stone terraces of Mirador Hill for crisp air, bamboo groves, and wide views across the western skyline of Baguio. The peaceful walking path makes it an ideal spot for slow morning reflection.'
-                    },
-                    {
-                        step: '02',
-                        time: '10:15 AM to 12:15 PM',
-                        category: 'Art Village',
-                        name: 'Tam-Awan Village',
-                        area: 'Long Long Benguet Road, Pinsao Proper',
-                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Traditional_Ifugao_hut_in_Tam-Awan_cultural_village.jpg?width=900',
-                        desc: 'Visit reconstructed Ifugao and Kalinga native huts nestled on a hillside in Pinsao Proper, paired with local art galleries and sketching sessions. Booking a community guide helps fund ongoing heritage conservation.'
-                    },
-                    {
-                        step: '03',
-                        time: '1:30 PM to 3:45 PM',
+                        time: '9:00 AM to 11:30 AM',
                         category: 'Art Museum',
                         name: 'BenCab Museum',
                         area: 'Km. 6 Asin Road, Tuba, Benguet',
                         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bencab_Museum_in_Benguet,_Philippines.JPG?width=900',
-                        desc: "Located just along Asin Road in neighboring Tuba, Benguet, this four-level museum houses National Artist Benedicto Cabrera's works alongside an extensive Cordillera ethnographic collection and an eco-trail garden overlooking an organic farm."
+                        desc: 'Explore four levels of contemporary Philippine art and Cordillera ethnographic galleries along Asin Road. Step outside afterward to walk the museum\'s eco-trail garden overlooking an organic farm.'
+                    },
+                    {
+                        step: '02',
+                        time: '1:00 PM to 3:00 PM',
+                        category: 'Art Village',
+                        name: 'Tam-Awan Village',
+                        area: 'Long Long Benguet Road, Pinsao Proper',
+                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/THE_TAM-AWAN_VILLAGE_PATH.jpg?width=900',
+                        desc: 'Walk the hillside stone paths connecting reconstructed Ifugao and Kalinga native huts, local art galleries, and sketching spaces. Hiring a community guide supports ongoing heritage preservation.'
+                    },
+                    {
+                        step: '03',
+                        time: '3:30 PM to 5:00 PM',
+                        category: 'Public Park',
+                        name: 'Wright Park',
+                        area: 'Pacdal Circle, Baguio City',
+                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Wright_Park_in_front_of_the_Mansion_House,_Baguio_City.jpg?width=900',
+                        desc: 'Stroll beside the long Pool of Pines lined with tall pine trees facing The Mansion. It is a calm, flat stretch for an unhurried late-afternoon walk before heading back toward the city.'
                     },
                     {
                         step: '04',
-                        time: '4:15 PM to 5:30 PM',
-                        category: 'Cultural Sanctuary',
-                        name: 'Bell Church',
-                        area: 'Baguio and La Trinidad Border, Benguet',
-                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bell_Church,_Baguio_City.jpg?width=900',
-                        desc: 'End the trip at the quiet Taoist temple complex bordering Baguio and La Trinidad, known for its hillside pagodas, lotus ponds, and arched gateways. Observe posted photography guidelines and keep the temple terraces serene.'
+                        time: '5:30 PM to 6:30 PM',
+                        category: 'Roadside Landmark',
+                        name: "Lion's Head along Kennon Road",
+                        area: 'Camp 6, Kennon Road, Baguio City',
+                        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lion%27s_Head,_Baguio_City,_Nov_2026_(2).jpg?width=900',
+                        desc: 'Make a brief final stop at the iconic 40-foot limestone Lion\'s Head carved along Kennon Road. Browse the small souvenir stalls run by local families and take in one last breath of cool mountain air.'
                     }
                 ]
             ];
@@ -2121,6 +2112,7 @@
             const itineraryList = document.getElementById('itinerary-list');
             const saveDayBtn = document.getElementById('save-day-btn');
             const saveDayLabel = document.getElementById('save-day-label');
+            const savedCountBadge = document.getElementById('saved-count-badge');
 
             const updateSaveButton = () => {
                 const saved = loadSavedDays();
@@ -2128,6 +2120,7 @@
                 saveDayBtn.classList.toggle('btn-saved', isSaved);
                 saveDayBtn.classList.toggle('btn-outline-dark', !isSaved);
                 saveDayLabel.textContent = isSaved ? 'Saved to My Trip' : 'Save Day to My Trip';
+                savedCountBadge.textContent = String(saved.length);
             };
 
             const renderDay = (dayIdx) => {
@@ -2140,7 +2133,7 @@
                 itineraryList.innerHTML = itineraryData[dayIdx].map(stop => `
                     <article class="stop-row">
                         <div class="stop-photo-wrap">
-                            <img src="${stop.image}" alt="${stop.name} in Baguio" loading="lazy">
+                            <img src="${stop.image}" alt="${stop.name} in Baguio" loading="lazy" onerror="this.style.opacity='0'; this.parentElement.classList.add('img-fallback');">
                             <span class="stop-step-badge">${stop.step}</span>
                         </div>
                         <div class="stop-details">
@@ -2186,35 +2179,35 @@
             const tribeData = [
                 {
                     name: 'Manobo',
-                    region: 'Agusan, Bukidnon, Cotabato, and Surigao in Mindanao',
-                    dances: 'Features the Binaylan, a ceremonial healing and hawk-inspired dance, and the Dugso, a lively thanksgiving dance performed by women in rhythmic footwork.',
-                    instruments: 'Accompanied by agong (hanging gongs), gimbal (drum), and bamboo percussion.',
-                    wellness: 'Sustained rhythmic stepping builds lower-body endurance, balance, and aerobic stamina.',
-                    respect: 'Approach Manobo ceremonial dances with attentiveness, recognizing their roots in community thanksgiving and ancestral traditions.'
+                    region: 'Bukidnon, Agusan, Cotabato, and Surigao in Mindanao',
+                    dances: 'Dugso (a ceremonial dance of thanksgiving and harvest) and Binaylan (hawk-inspired courtship and ritual movement).',
+                    instruments: 'Agung, gimbal drum, and bamboo percussion.',
+                    wellness: 'Steady low-impact cardio, rhythm coordination, balance, and lower-body endurance.',
+                    respect: 'Performed with modesty and mindfulness of its thanksgiving roots.'
                 },
                 {
                     name: 'Bagobo',
-                    region: 'Foothills of Mount Apo in Davao del Sur, Davao City, and North Cotabato',
-                    dances: 'Features the Bagobo Rice Cycle (Sugod Uno), a community dance portraying planting, harvesting, pounding, and winnowing rice, alongside Todak.',
-                    instruments: 'Accompanied by agong, kudyapi (two-stringed boat lute), and tanggunggu (set of suspended gongs).',
-                    wellness: 'Bending, sweeping arm work, and group coordination strengthen core stability and joint mobility.',
-                    respect: 'Honor Bagobo woven garments and agricultural dances by learning the stories behind each movement rather than treating them as mere costume.'
+                    region: 'Davao del Sur and the slopes around Mount Apo',
+                    dances: 'Bagobo Rice Cycle (Todak, depicting planting, harvesting, and pounding rice) and Lawin-Lawin.',
+                    instruments: 'Agung, kulintang, and gimbal.',
+                    wellness: 'Core engagement, shoulder mobility, rhythmic footwork, and community stamina.',
+                    respect: 'Honors agricultural labor and ancestral connection to Mount Apo.'
                 },
                 {
                     name: 'Mansaka',
-                    region: 'Mountain ranges of Davao de Oro and Davao Oriental',
-                    dances: 'Features the Gapnod, celebrating river abundance, and Sisid sang Pag-abi-abi, a welcoming community dance characterized by poised, sweeping arm movements.',
-                    instruments: 'Accompanied by gimbal drum and brass agong ensembles.',
-                    wellness: 'Controlled posture, shoulder mobility, and deliberate footwork improve alignment and mindful breathing.',
-                    respect: 'When joining a cultural workshop, follow the lead of Mansaka elders and teachers and ask before recording close-up footage.'
+                    region: 'Davao de Oro and Davao Oriental',
+                    dances: 'Sisid sang Pag-abi-abi (welcome dance) and Sayaw sa Pag-abi-abi.',
+                    instruments: 'Agung, gimbal, and kudlong (two-stringed lute).',
+                    wellness: 'Graceful arm articulation, posture alignment, light aerobic pacing, and joint flexibility.',
+                    respect: 'Celebrates hospitality, unity, and warm community gathering.'
                 },
                 {
                     name: "T'boli",
-                    region: 'Lake Sebu and the highlands of South Cotabato',
-                    dances: 'Features Kadal Tahaw, the bird dance mimicking the flight and hopping of the tahaw bird during harvest, and Madal Tahu, the graceful authentic T\'boli celebratory dance.',
-                    instruments: 'Accompanied by tnonggong (drum), kumbing (jaw harp), hegalong (lute), and klintang (gongs).',
-                    wellness: 'Light, buoyant footwork and expressive arm sweeps enhance agility, rhythm, and cardiovascular health.',
-                    respect: "Respect the sacred craftsmanship of T'nalak abaca weaving and support authentic T'boli weavers and cultural bearers directly."
+                    region: 'Lake Sebu in South Cotabato',
+                    dances: 'Kadal Tahaw (bird dance inspired by the tahaw bird) and Madal Tahu (graceful celebratory dance).',
+                    instruments: "Hegalong (boat lute), klintang, and t'nonggong drum.",
+                    wellness: 'Agility, ankle and calf strength, mindful breathing, and expressive upper-body coordination.',
+                    respect: "Respects T'boli weaving heritage (T'nalak) and the sacredness of Lake Sebu traditions."
                 }
             ];
 
@@ -2229,11 +2222,11 @@
                 tribePanel.innerHTML = `
                     <div class="tribe-top">
                         <h3 class="tribe-name">${item.name}</h3>
-                        <span class="tribe-region-badge">Origin: ${item.region}</span>
+                        <span class="tribe-region-badge">Origins: ${item.region}</span>
                     </div>
                     <div class="tribe-grid">
                         <div class="tribe-box accent">
-                            <span class="tribe-label">Featured Traditional Dances</span>
+                            <span class="tribe-label">Featured Dances</span>
                             <p>${item.dances}</p>
                         </div>
                         <div class="tribe-box">
@@ -2241,7 +2234,7 @@
                             <p>${item.instruments}</p>
                         </div>
                         <div class="tribe-box">
-                            <span class="tribe-label">Active-Living &amp; Wellness Value</span>
+                            <span class="tribe-label">Physical Benefits</span>
                             <p>${item.wellness}</p>
                         </div>
                         <div class="tribe-box accent">
@@ -2261,33 +2254,33 @@
             });
             renderTribe(0);
 
-            // --- 8. SUSTAINABILITY 3-TAB SOLUTION EXPLORER ---
+            // --- 8. SUSTAINABILITY 3-TAB PANEL ---
             const solData = [
                 {
+                    title: 'Everyday Eco-Practices',
+                    desc: 'Simple daily choices keep Baguio cleaner during busy weekends and support local environmental ordinances.',
+                    points: [
+                        'Follow Baguio City Ordinance No. 13, Series of 2017 regulating single-use plastic bags by carrying a reusable eco-bag.',
+                        'Bring a refillable water tumbler to cut down on disposable plastic bottles at parks and markets.',
+                        'Walk Session Road on Pedestrian Sundays and take public jeepneys instead of adding private cars to narrow streets.'
+                    ]
+                },
+                {
                     title: 'Renewable Energy Solutions',
-                    desc: 'Clean highland power lowers electricity demand across hospitality venues and reduces reliance on fossil fuel generators.',
+                    desc: 'Clean highland power lowers electricity demand across hospitality venues and reduces exhaust emissions in the city.',
                     points: [
-                        'Rooftop solar PV systems for hotels, public markets, and community buildings.',
-                        'Micro-hydro potential in upland waterways surrounding the Cordilleras.',
-                        'Solar street lighting along public parks, pedestrian lanes, and pine trails.'
+                        'Rooftop solar panels for local lodges, inns, and public market buildings.',
+                        'Solar-powered streetlamps along walking trails, parks, and pedestrian lanes.',
+                        'Electric jeepneys and cleaner public transit routes to reduce downtown air pollution.'
                     ]
                 },
                 {
-                    title: 'Sustainable Tourism Practices',
-                    desc: 'Everyday operational standards keep Baguio clean during peak holiday weekends without overburdening local infrastructure.',
+                    title: 'Conservation Programs',
+                    desc: 'Long-term community care protects Baguio\'s watersheds, pine forests, and hillside soil stability.',
                     points: [
-                        'Plastic-free public markets paired with reusable eco-bags and water refill stations.',
-                        'Rainwater harvesting systems in locally owned inns and mountain lodges.',
-                        'Trail carrying-capacity limits to prevent soil erosion along popular forest routes.'
-                    ]
-                },
-                {
-                    title: 'Community Reforestation',
-                    desc: 'Restoring native trees protects slopes, cools city streets, and strengthens highland watersheds for the long term.',
-                    points: [
-                        'Native Benguet pine propagation in barangay and community plant nurseries.',
-                        'Urban pocket parks that add shade and permeable ground in dense districts.',
-                        'Barangay watershed stewardship programs guarding remaining forest reserves.'
+                        'Watershed reforestation initiatives in Busol Watershed and Camp John Hay using native Benguet pines.',
+                        'Community composting programs turning market and kitchen scraps into soil for upland gardens.',
+                        'Barangay-led trail maintenance and clean-up drives during peak travel seasons.'
                     ]
                 }
             ];
@@ -2315,7 +2308,7 @@
             });
             renderSol(0);
 
-            // --- 10. READ-ONLY CHART.JS SURVEY GRAPHS ---
+            // --- 9. READ-ONLY CHART.JS SURVEY GRAPHS ---
             const initCharts = () => {
                 if (typeof Chart === 'undefined') {
                     document.getElementById('bar-canvas-wrap').style.display = 'none';
@@ -2334,12 +2327,12 @@
                         labels: [
                             'Burnham Park',
                             'Camp John Hay',
-                            'Baguio Botanical Garden',
-                            'Mines View Park',
-                            'BenCab & Tam-Awan'
+                            'Botanical Garden',
+                            'BenCab & Tam-Awan',
+                            'Cultural Dance'
                         ],
                         datasets: [{
-                            label: 'Bahagdan (%)',
+                            label: 'Respondents (%)',
                             data: [34, 26, 18, 12, 10],
                             backgroundColor: ['#1B3B2B', '#264F3A', '#B85D3B', '#5A7B68', '#8AA194'],
                             borderRadius: 6
@@ -2371,14 +2364,13 @@
                     type: 'doughnut',
                     data: {
                         labels: [
-                            'Paglalakad at Hiking (42%)',
-                            'Pagbibisikleta at Boating (24%)',
-                            'Tradisyunal na Sayaw at Kultura (20%)',
-                            'Pagbisita sa Eco-Farms (14%)'
+                            'Strong Climate Awareness (48%)',
+                            'Gender Inclusivity Support (46%)',
+                            'Neutral or Undecided (6%)'
                         ],
                         datasets: [{
-                            data: [42, 24, 20, 14],
-                            backgroundColor: ['#1B3B2B', '#B85D3B', '#3E6B53', '#95A99D'],
+                            data: [48, 46, 6],
+                            backgroundColor: ['#1B3B2B', '#B85D3B', '#95A99D'],
                             borderWidth: 2,
                             borderColor: '#FFFFFF'
                         }]
